@@ -1,0 +1,18 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*:Zone.Identifier
+
+# Editors
+.vscode/
+.idea/
+*.swp
+
+# Node (if you ever add tooling)
+node_modules/
+npm-debug.log*
+
+# Env / secrets
+.env
+.env.*

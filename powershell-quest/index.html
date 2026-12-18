@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="moon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PowerShell Quest</title>
+<meta name="claude:search" content="A fantasy role-playing game that teaches PowerShell 7: travel an illustrated quest map through eight levels, pass quizzes, fight boss battles, collect rarity-tiered command cards from treasure chests, unlock achievements, keep a daily streak and spend gold on skins and titles. Each area has its own colorful page, reached through dropdown menus or a phone tab bar. Includes a searchable codex of 1,776 commands with parameter tables, examples and a command builder, a pipeline lab and full operator and variable references. Also known as a gamified PowerShell course or cmdlet RPG.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1424;--bg2:#0f1b30;--panel:#16263f;--panel2:#1e3354;--line:#2a4268;--ink:#f6f0e0;--mute:#aab6cb;--gold:#f5c451;--acc:#f5c451;--ember:#ff7a3d;--xp:#57d98f;--mana:#62b0ff;--err:#ff7272;--sky1:#0a1630;--sky2:#1d3b6b;--mtn1:#24406a;--mtn2:#18304f;--mtn3:#0f2038;--r0:#b8c2d1;--r1:#57d98f;--r2:#4ea3ff;--r3:#c77dff;--r4:#ffb22e;--disp:"Cinzel",Georgia,serif;--mono:"JetBrains Mono",Consolas,monospace}
+[data-skin=ember]{--bg:#170d0b;--bg2:#1f120e;--panel:#2c1913;--panel2:#3a2118;--line:#5a3424;--acc:#ff7a3d;--sky1:#1a0b08;--sky2:#5a2412;--mtn1:#4a2316;--mtn2:#33180f;--mtn3:#1f0f0a}
+[data-skin=frost]{--bg:#081621;--bg2:#0b1d2b;--panel:#11293b;--panel2:#18364d;--line:#24506d;--acc:#8fe6ff;--sky1:#061424;--sky2:#1b4a6e;--mtn1:#2b5878;--mtn2:#1b3d57;--mtn3:#0f2638}
+[data-skin=grove]{--bg:#09160f;--bg2:#0c1d14;--panel:#12291c;--panel2:#183625;--line:#245236;--acc:#7ee69a;--sky1:#07140d;--sky2:#1d4a33;--mtn1:#235339;--mtn2:#173b28;--mtn3:#0d2618}
+[data-skin=royal]{--bg:#100d1f;--bg2:#151128;--panel:#1f1a3a;--panel2:#29224b;--line:#3d3468;--acc:#ffcf5a;--sky1:#0c0a1c;--sky2:#2d2560;--mtn1:#35306a;--mtn2:#241f4a;--mtn3:#161230}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding-top:76px;scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:var(--disp);line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,4vw,44px)}h3{font-size:19px}
+a{color:var(--mana)}code,pre,kbd{font-family:var(--mono)}code{overflow-wrap:anywhere;font-size:.92em;color:#ffe08a}pre{overflow-x:auto;margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-inline:max(5vw,16px)}.band.alt{background:var(--bg2)}.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:70ch;font-size:17px;margin:0 0 24px}
+button,select,input{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:0;background:var(--panel2);cursor:pointer;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--ink)}.btn:hover{filter:brightness(1.18)}.btn.pri{background:linear-gradient(180deg,#ffd877,#e9a92a);color:#2a1a02;box-shadow:0 4px 0 #9a6a10,0 10px 24px rgba(245,196,81,.25)}.btn.pri:active{transform:translateY(2px);box-shadow:0 2px 0 #9a6a10}.btn.red{background:linear-gradient(180deg,#ff8a55,#d9471b);color:#2a0c02;box-shadow:0 4px 0 #8c2a0c}.btn.sm{min-height:34px;padding:6px 12px;font-size:14px}.btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+:focus-visible{outline:3px solid var(--mana);outline-offset:2px}
+input[type=text],input[type=search],select{min-height:44px;font-size:16px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.chip{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;cursor:pointer;font-size:14px}.chip.on{background:var(--acc);border-color:var(--acc);color:#1c1204;font-weight:700}
+.box{background:var(--panel);border-radius:16px;padding:18px}
+.code{position:relative;overflow-x:auto;background:#070e1b;border-radius:12px;padding:14px 16px;font:14px/1.6 var(--mono);color:#e8eefc;white-space:pre;border:1px solid #1b2c48}
+.copy{position:absolute;top:8px;right:8px;min-height:30px;padding:4px 10px;font-size:12px;border-radius:8px;border:0;background:#1c3050;color:var(--ink);cursor:pointer}
+.k-c{color:#ffe08a}.k-p{color:#9fb0c8}.k-s{color:#7ee0d0}.k-v{color:#8be88b}.k-m{color:#7f9a7f;font-style:italic}.k-n{color:#fff}
+.out{color:#cfd9ee;white-space:pre;font:13px/1.5 var(--mono);background:#050a14;border-radius:0 0 12px 12px;padding:10px 16px;margin-top:-6px;overflow-x:auto}
+.scroll{overflow-x:auto}.gold{color:var(--gold)}.note{font-size:13px;color:var(--mute)}
+.bar{height:10px;border-radius:99px;background:#0a1220;overflow:hidden;box-shadow:inset 0 1px 2px rgba(0,0,0,.5)}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#3fbf74,#8ef0b0);border-radius:99px;transition:width .6s}
+.coin{display:inline-block;width:1em;height:1em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3b8,#f5c451 45%,#b07a12);vertical-align:-.15em;box-shadow:0 0 0 1px #8a5d0c}
+
+:root{--c-cyan:#3ee6ff;--c-pink:#ff4fb3;--c-violet:#a16bff;--c-lime:#a6f05a;--c-orange:#ff8a3d;--c-gold:#ffcf4a;--c-teal:#2fe0b8;--c-red:#ff4d6a;--c-blue:#4f8cff;--pc1:var(--c-gold);--pc2:var(--c-pink)}
+body[data-page=home]{--pc1:#ffcf4a;--pc2:#ff4fb3}body[data-page=daily]{--pc1:#ff8a3d;--pc2:#ff4d6a}body[data-page=academy]{--pc1:#4f8cff;--pc2:#3ee6ff}body[data-page=codex]{--pc1:#3ee6ff;--pc2:#2fe0b8}body[data-page=grimoire]{--pc1:#a16bff;--pc2:#ff4fb3}body[data-page=trophies]{--pc1:#ffcf4a;--pc2:#ff8a3d}body[data-page=shop]{--pc1:#ff4fb3;--pc2:#a16bff}body[data-page=lab]{--pc1:#a6f05a;--pc2:#2fe0b8}body[data-page=arena]{--pc1:#ff4d6a;--pc2:#ff8a3d}body[data-page=operators]{--pc1:#2fe0b8;--pc2:#4f8cff}body[data-page=variables]{--pc1:#a6f05a;--pc2:#3ee6ff}body[data-page=aliases]{--pc1:#ff4fb3;--pc2:#ff8a3d}body[data-page=chronicle]{--pc1:#4f8cff;--pc2:#a16bff}
+body::before{content:"";position:fixed;inset:-25%;z-index:-2;pointer-events:none;background:radial-gradient(38% 32% at 18% 22%,color-mix(in srgb,var(--pc1) 34%,transparent),transparent 70%),radial-gradient(34% 30% at 82% 28%,color-mix(in srgb,var(--pc2) 30%,transparent),transparent 70%),radial-gradient(42% 36% at 55% 88%,rgba(62,230,255,.16),transparent 70%),radial-gradient(30% 28% at 10% 85%,rgba(161,107,255,.16),transparent 70%);animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(6deg)}100%{transform:translate(-4%,3%) rotate(-5deg)}}
+#sky{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
+.page{animation:pagein .35s ease}@keyframes pagein{from{opacity:0;transform:translateY(12px)}}
+.page h2{display:inline-block;background:linear-gradient(95deg,#fff6dc,var(--pc1) 35%,var(--pc2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 18px color-mix(in srgb,var(--pc1) 35%,transparent))}
+.crumb{display:flex;width:fit-content;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--pc1);background:color-mix(in srgb,var(--pc1) 14%,transparent);border:1px solid color-mix(in srgb,var(--pc1) 35%,transparent);padding:4px 12px;border-radius:99px;margin-bottom:12px}
+.page :is(.box,.opg,.item,.ach,.card,.quiz,.arena,.stage,.qstats div){border:1px solid color-mix(in srgb,var(--pc1) 30%,transparent)}
+.page :is(.box,.opg,.item,.ach,.card,.quiz,.arena,.stage,.qstats div){background:linear-gradient(160deg,color-mix(in srgb,var(--pc1) 14%,var(--panel)),color-mix(in srgb,var(--pc2) 8%,var(--panel)))}
+.page .ach.lock{background:var(--panel)}
+.page :is(.card,.item,.ach:not(.lock)):hover{box-shadow:0 14px 34px color-mix(in srgb,var(--pc1) 28%,transparent),0 0 0 1px var(--pc1)}
+.page .btn.pri{background:linear-gradient(135deg,var(--pc1),var(--pc2));color:#14101e;box-shadow:0 4px 0 color-mix(in srgb,var(--pc2) 55%,#000),0 10px 28px color-mix(in srgb,var(--pc1) 35%,transparent)}
+.page .btn.pri:active{box-shadow:0 2px 0 color-mix(in srgb,var(--pc2) 55%,#000)}
+.chip.on{background:linear-gradient(135deg,var(--pc1),var(--pc2));border-color:transparent;color:#14101e}
+.bar i{background:linear-gradient(90deg,var(--c-lime),var(--c-cyan),var(--c-pink))}
+.page .lede{color:#cdd3e6}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:600px){table{font-size:13px}table.stack thead{display:none}table.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}table.stack td{display:block;border:0;padding:2px 0;white-space:normal}}
+</style>
+</head>
+<body>
+
+<!-- ============ NAV: dropdown menus (desktop) + tab bar with sub-menu sheets (phone) ============ -->
+<style>
+.nav{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 80%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid color-mix(in srgb,var(--pc1) 35%,transparent);box-shadow:0 1px 0 color-mix(in srgb,var(--pc2) 25%,transparent)}
+.nav .wrap{display:flex;align-items:center;gap:12px;padding:8px max(3vw,12px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;font:900 18px var(--disp);text-decoration:none;color:var(--ink);flex:none}
+.logo .lt{background:linear-gradient(90deg,var(--gold),var(--c-pink),var(--c-cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+.menu{display:flex;gap:4px;flex:1;align-items:center}
+.menu>a,.ddb{display:flex;align-items:center;gap:7px;padding:9px 12px;border-radius:10px;border:0;background:none;color:var(--mute);font-weight:700;font-size:15px;text-decoration:none;cursor:pointer;min-height:44px}
+.menu>a:hover,.ddb:hover,.dd.open .ddb{color:var(--ink);background:color-mix(in srgb,var(--pc1) 16%,transparent)}
+.menu .act{color:var(--ink);background:linear-gradient(135deg,color-mix(in srgb,var(--pc1) 40%,transparent),color-mix(in srgb,var(--pc2) 30%,transparent))}
+.dd{position:relative}.ddb svg.car{transition:transform .2s}.dd.open .ddb svg.car{transform:rotate(180deg)}
+.panel{display:none;position:absolute;top:calc(100% + 8px);left:0;width:min(440px,90vw);background:color-mix(in srgb,var(--bg2) 96%,transparent);border:1px solid var(--line);border-radius:16px;padding:10px;box-shadow:0 24px 60px rgba(0,0,0,.55);z-index:35}
+.dd.open .panel{display:block;animation:dropin .18s ease}
+@keyframes dropin{from{opacity:0;transform:translateY(-6px)}}
+.mi{display:grid;grid-template-columns:42px minmax(0,1fr);gap:12px;align-items:center;padding:10px;border-radius:12px;text-decoration:none;color:var(--ink)}
+.mi:hover,.mi.act{background:color-mix(in srgb,var(--t1) 16%,transparent)}
+.mi .ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--t1),var(--t2));color:#14101e;box-shadow:0 6px 16px color-mix(in srgb,var(--t1) 35%,transparent)}
+.mi b{display:block;font-size:15px}.mi small{color:var(--mute);font-size:13px}
+.regs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.regs a{display:flex;align-items:center;gap:8px;padding:7px 8px;border-radius:8px;color:var(--mute);text-decoration:none;font-size:13px;font-weight:600}.regs a:hover{color:var(--ink);background:var(--panel)}
+.regs i{width:10px;height:10px;border-radius:50%;flex:none}
+.regs .k{font:800 12px var(--disp);color:var(--ink)}
+.hchip{flex:none;display:flex;align-items:center;gap:8px}
+.av{width:40px;height:40px;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--panel2),var(--bg));border:2px solid var(--gold);display:grid;place-items:center;position:relative;cursor:pointer;padding:0;box-shadow:0 0 14px color-mix(in srgb,var(--gold) 45%,transparent)}
+.av .lv{position:absolute;bottom:-6px;right:-6px;background:linear-gradient(135deg,var(--gold),var(--c-orange));color:#1c1204;font:900 11px var(--disp);border-radius:99px;padding:2px 6px}
+.hstat{display:flex;flex-direction:column;gap:3px;min-width:120px}.hstat b{font-size:13px;line-height:1.1}.hstat .bar{height:6px}
+.pill{display:flex;align-items:center;gap:5px;font-weight:800;font-size:14px;background:color-mix(in srgb,var(--panel) 85%,transparent);border-radius:99px;padding:6px 10px;border:1px solid var(--line);cursor:pointer;color:var(--ink)}
+.pill .ct{min-width:1ch}
+.pill.hot{background:linear-gradient(135deg,#ffe27a,#ff9a3d);color:#2a1a02;border-color:transparent;animation:bob 1.6s ease-in-out infinite;box-shadow:0 0 16px rgba(255,180,60,.55)}
+@keyframes bob{50%{transform:translateY(-2px)}}
+.tabbar{display:none}
+@media(max-width:1180px){.hstat{display:none}}
+@media(max-width:900px){
+ .menu{display:none}.nav .wrap{justify-content:space-between}
+ .tabbar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;left:0;right:0;bottom:0;z-index:36;background:color-mix(in srgb,var(--bg2) 94%,transparent);backdrop-filter:blur(10px);border-top:1px solid color-mix(in srgb,var(--pc1) 40%,transparent);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}
+ .tab{display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font:700 11px "Inter",sans-serif;padding:6px 2px;border-radius:12px;cursor:pointer;min-height:52px;text-decoration:none}
+ .tab.act{color:#14101e;background:linear-gradient(135deg,var(--pc1),var(--pc2))}
+ body{padding-bottom:76px}
+}
+@media(max-width:560px){.logo .lt{display:none}.pill{padding:6px 8px;font-size:13px}}
+.sheet{position:fixed;inset:0;z-index:37;background:rgba(3,5,12,.55)}
+.sheet .sh{position:absolute;left:8px;right:8px;bottom:calc(74px + env(safe-area-inset-bottom,0px));background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:12px;box-shadow:0 -10px 50px rgba(0,0,0,.6);animation:sheetin .2s ease;max-height:70vh;overflow:auto}
+.sheet h3{margin:4px 8px 8px;font-size:18px}
+@keyframes sheetin{from{transform:translateY(20px);opacity:0}}
+</style>
+<nav class="nav"><div class="wrap">
+  <a class="logo" href="#home"><svg width="30" height="34" viewBox="0 0 30 34" aria-hidden="true"><defs><linearGradient id="lgo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffcf4a"/><stop offset=".5" stop-color="#ff4fb3"/><stop offset="1" stop-color="#3ee6ff"/></linearGradient></defs><path d="M15 1l13 5v10c0 8-6 14-13 17C8 30 2 24 2 16V6z" fill="var(--panel2)" stroke="url(#lgo)" stroke-width="2.4"/><path d="M9 11l6 5-6 5" fill="none" stroke="#ffcf4a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M16 22h6" stroke="#3ee6ff" stroke-width="2.6" stroke-linecap="round"/></svg><span class="lt">PowerShell Quest</span></a>
+  <div class="menu" id="menu"></div>
+  <div class="hchip">
+    <button class="pill" id="pStreak" title="Daily streak"><svg width="14" height="18" viewBox="0 0 14 18"><path d="M7 1c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-2-1-4 0-7z" fill="#ff7a3d"/><path d="M7 9c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 1 1 2 1 0-1-1-2 0-3z" fill="#ffd877"/></svg><span class="ct" id="nStreak">0</span></button>
+    <span class="pill" title="Gold"><span class="coin"></span><span class="ct" id="nGold">0</span></span>
+    <button class="pill" id="pChest" title="Unopened chests"><svg width="18" height="16" viewBox="0 0 18 16"><rect x="1" y="6" width="16" height="9" rx="2" fill="#8a5a2b"/><path d="M1 7a8 5 0 0 1 16 0z" fill="#b07a3c"/><rect x="1" y="6" width="16" height="2" fill="#f5c451"/><rect x="7.5" y="6" width="3" height="4" rx="1" fill="#f5c451"/></svg><span class="ct" id="nChest">0</span></button>
+    <div class="hstat"><b id="hTitle">Novice</b><div class="bar"><i id="hBar"></i></div><span class="note" id="hXp" style="font-size:12px">0 XP</span></div>
+    <button class="av" id="hAv" title="Character sheet"><span id="hEmb"></span><span class="lv" id="hLv">1</span></button>
+  </div>
+</div></nav>
+<nav class="tabbar" id="tabbar" aria-label="Sections"></nav>
+<div class="sheet" id="sheet" hidden><div class="sh" id="sheetIn"></div></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- ============ HERO: QUEST MAP ============ -->
+<style>
+.hero{padding-top:clamp(20px,3vw,40px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:clamp(20px,3vw,40px);align-items:center}
+.hero h1{font-size:clamp(34px,4.6vw,60px);font-weight:900;background:linear-gradient(95deg,#ffe27a,#ff8a3d 30%,#ff4fb3 60%,#3ee6ff);filter:drop-shadow(0 6px 24px rgba(255,79,179,.35));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--mute);font-size:17px}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0}
+.hsheet{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.hsheet div{border-radius:12px;padding:10px 12px;background:linear-gradient(160deg,color-mix(in srgb,var(--pc1) 16%,var(--panel)),var(--panel));border:1px solid color-mix(in srgb,var(--pc1) 30%,transparent)}.hsheet b{display:block;font:900 22px var(--disp);color:var(--pc1)}.hsheet span{font-size:12px;color:var(--mute)}
+.map{width:100%;height:auto;display:block;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5),0 0 0 1px var(--line)}
+.map .node{cursor:pointer}.map .node:focus{outline:none}.map .node:focus-visible circle.ring{stroke:var(--mana);stroke-width:4}
+.map .lbl{font:700 21px var(--disp);fill:#fff6dc;paint-order:stroke;stroke:#08101e;stroke-width:4px;stroke-linejoin:round}
+.map .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.9}100%{transform:scale(1.9);opacity:0}}
+.map .aur{animation:aur 9s ease-in-out infinite alternate}.map .a2{animation-duration:13s}@keyframes aur{to{transform:translateX(-40px);opacity:.55}}
+.map .twinkle{animation:tw 3s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+@media(max-width:980px){.hero .wrap{grid-template-columns:1fr}}
+@media(max-width:520px){.hsheet{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.mapw{border-radius:20px}@media(max-width:700px){.mapw{overflow-x:auto;margin-inline:calc(-1*max(5vw,16px));padding:0 max(5vw,16px) 6px}.mapw .map{min-width:760px}}
+</style>
+<section class="page" data-page="home" id="home"><header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>PowerShell Quest</h1>
+    <p>Master PowerShell 7 the heroic way: clear eight regions, defeat their bosses, collect every command card and climb from Novice to Archmage of the Shell.</p>
+    <div class="cta"><a class="btn pri" href="#academy" id="ctaGo">Continue your quest</a><a class="btn" href="#daily">Daily quests</a><button class="btn" id="heroRandom">Random command</button></div>
+    <div class="hsheet">
+      <div><b id="sLv">1</b><span>hero level</span></div>
+      <div><b id="sCards">0</b><span>cards found</span></div>
+      <div><b id="sBoss">0/8</b><span>bosses slain</span></div>
+      <div><b id="sAch">0</b><span>trophies</span></div>
+    </div>
+  </div>
+  <div class="mapw"><svg class="map" id="map" viewBox="0 0 1200 560" role="img" aria-label="Quest map: eight regions from Promptwood Village to the Citadel of Automation">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
+      <radialGradient id="moonglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></radialGradient>
+      <linearGradient id="river" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#62b0ff" stop-opacity=".15"/><stop offset=".5" stop-color="#8fd3ff" stop-opacity=".55"/><stop offset="1" stop-color="#62b0ff" stop-opacity=".15"/></linearGradient>
+      <linearGradient id="fog" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1424" stop-opacity="0"/><stop offset="1" style="stop-color:var(--bg)" stop-opacity=".9"/></linearGradient>
+      <linearGradient id="wall" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b4f73"/><stop offset="1" stop-color="#22324f"/></linearGradient>
+    </defs>
+    <rect width="1200" height="560" fill="url(#sky)"/>
+    <defs><linearGradient id="aur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2fe0b8" stop-opacity="0"/><stop offset=".25" stop-color="#2fe0b8" stop-opacity=".45"/><stop offset=".55" stop-color="#a16bff" stop-opacity=".4"/><stop offset=".8" stop-color="#ff4fb3" stop-opacity=".35"/><stop offset="1" stop-color="#ff4fb3" stop-opacity="0"/></linearGradient></defs>
+    <path class="aur" d="M0 150 C200 60 380 190 600 110 S980 40 1200 120 L1200 170 C980 100 800 220 600 160 S220 120 0 200Z" fill="url(#aur)"/>
+    <path class="aur a2" d="M0 90 C240 20 420 140 640 70 S1000 0 1200 60 L1200 90 C1000 40 820 160 640 110 S240 70 0 130Z" fill="url(#aur)" opacity=".6"/>
+    <g id="stars"></g>
+    <circle cx="960" cy="95" r="120" fill="url(#moonglow)"/><circle cx="960" cy="95" r="42" fill="#fff4cf"/><circle cx="975" cy="85" r="40" style="fill:var(--sky2)" opacity=".35"/>
+    <path d="M0 330 L90 250 L170 300 L260 210 L360 290 L450 230 L560 300 L650 220 L760 280 L860 200 L960 260 L1060 150 L1130 210 L1200 180 V560 H0Z" style="fill:var(--mtn1)" opacity=".7"/>
+    <path d="M260 210 L290 236 L272 236 L240 228Z M650 220 L678 244 L660 244 L630 236Z M1060 150 L1092 178 L1070 176 L1040 170Z" fill="#dfe8f5" opacity=".55"/>
+    <path d="M0 400 C80 350 150 360 220 330 S360 300 430 340 S560 380 640 330 S780 290 860 330 S1000 380 1080 320 L1200 300 V560 H0Z" style="fill:var(--mtn2)"/>
+    <path d="M-10 470 C120 420 260 470 380 440 S620 470 760 430 S1000 450 1210 410 V560 H-10Z" style="fill:var(--mtn3)"/>
+    <path d="M150 560 C200 500 260 470 300 420 S340 360 420 350 S560 380 600 340" fill="none" stroke="url(#river)" stroke-width="16" stroke-linecap="round"/>
+    <g id="trees" fill="#0a1a14" opacity=".85"></g>
+    <g transform="translate(1040 120)">
+      <rect x="10" y="40" width="90" height="70" fill="url(#wall)"/>
+      <path d="M10 40h90v-8h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10v6h-10v-6h-10z" fill="#4a6190"/>
+      <rect x="-4" y="22" width="26" height="88" fill="#33476b"/><path d="M-8 22 L9 -6 L26 22Z" style="fill:var(--ember)"/>
+      <rect x="88" y="16" width="28" height="94" fill="#2b3d5e"/><path d="M84 16 L102 -16 L120 16Z" style="fill:var(--ember)"/>
+      <rect x="46" y="8" width="20" height="40" fill="#3a5079"/><path d="M42 8 L56 -24 L70 8Z" style="fill:var(--acc)"/>
+      <path d="M56 -24 v-20" stroke="#ddd" stroke-width="2"/><path d="M56 -44 l22 6 -22 6z" style="fill:var(--acc)"/>
+      <rect x="47" y="78" width="16" height="32" rx="8" fill="#0d1626"/>
+      <rect x="4" y="50" width="6" height="10" fill="#ffd877"/><rect x="98" y="40" width="6" height="10" fill="#ffd877"/><rect x="52" y="22" width="8" height="10" fill="#ffd877"/>
+    </g>
+    <path id="route" fill="none" stroke="#f6e7b8" stroke-width="4" stroke-dasharray="2 12" stroke-linecap="round" opacity=".7"/>
+    <g id="nodes"></g>
+    <rect y="470" width="1200" height="90" fill="url(#fog)"/>
+  </svg></div>
+</div></header>
+<style>
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.tile{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:20px;text-decoration:none;color:var(--ink);background:linear-gradient(145deg,color-mix(in srgb,var(--t1) 34%,var(--panel)),color-mix(in srgb,var(--t2) 18%,var(--panel)) 70%);border:1px solid color-mix(in srgb,var(--t1) 45%,transparent);min-height:150px;transition:transform .2s,box-shadow .2s}
+.tile:hover{transform:translateY(-4px) scale(1.01);box-shadow:0 18px 40px color-mix(in srgb,var(--t1) 30%,transparent),0 0 0 1px var(--t1)}
+.tile .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;background:linear-gradient(135deg,var(--t1),var(--t2));color:#14101e;box-shadow:0 8px 20px color-mix(in srgb,var(--t1) 40%,transparent)}
+.tile b{font:900 20px var(--disp)}.tile span{font-size:14px;color:#e6e0f0}.tile .st{margin-top:auto;font-weight:800;font-size:13px;color:var(--t1)}
+.tile::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--t2) 45%,transparent),transparent 70%)}
+.hh{font-size:clamp(24px,3vw,34px)}
+</style>
+<div class="band" style="padding-top:0"><div class="wrap"><h2 class="hh">Choose your path</h2><div class="tiles" id="tiles"></div></div></div>
+</section>
+
+<!-- ============ DAILY ============ -->
+<style>
+.daily{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.8fr);gap:16px}
+.cotd .nm{font:700 22px var(--mono);color:#ffe08a;word-break:break-word;margin:6px 0}
+.dq{display:flex;flex-direction:column;gap:12px}
+.dqi{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-items:center}
+.dqi .bar{grid-column:1/-1;height:8px}.dqi .rw{font-size:13px;color:var(--mute)}
+.dqi.claimed{opacity:.6}
+.flame{font:900 56px var(--disp);color:var(--ember);line-height:1;display:flex;align-items:center;gap:10px}
+.week{display:flex;gap:6px;margin-top:12px}.week span{flex:1;height:10px;border-radius:4px;background:var(--bg)}.week span.on{background:var(--ember)}
+@media(max-width:980px){.daily{grid-template-columns:1fr 1fr}.daily .box:nth-child(2){grid-column:1/-1;order:3}}
+@media(max-width:600px){.daily{grid-template-columns:1fr}}
+</style>
+<section class="page band" data-page="daily" id="daily" hidden><div class="wrap">
+  <h2>Daily quests</h2>
+  <p class="lede">New quests every day at midnight your time. Claim a quest to keep your streak burning; finish all three for a bonus treasure chest.</p>
+  <div class="daily">
+    <div class="box cotd"><span class="note">Command of the Day</span><div class="nm" id="cotdName"></div><p id="cotdSyn" style="margin:0 0 12px"></p><button class="btn pri sm" id="cotdBtn">Read it</button></div>
+    <div class="box"><h3>Today's quests</h3><div class="dq" id="dq"></div></div>
+    <div class="box"><span class="note">Streak</span><div class="flame"><svg width="38" height="48" viewBox="0 0 14 18"><path d="M7 1c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 3-7 1 2 2 3 3 3 0-2-1-4 0-7z" fill="#ff7a3d"/><path d="M7 9c1 2 3 3 3 5a3 3 0 0 1-6 0c0-1 1-2 1-3 1 1 1 1 2 1 0-1-1-2 0-3z" fill="#ffd877"/></svg><span id="streakN">0</span></div><span class="note" id="streakTxt">days in a row</span><div class="week" id="week"></div></div>
+  </div>
+</div></section>
+
+<!-- ============ ACADEMY ============ -->
+<style>
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px}
+.lhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px;margin-bottom:6px}.lhead .rk{color:var(--acc);font-weight:700;font-size:14px}
+.sec{margin:0 0 26px}.sec h3{margin-bottom:8px;font-family:"Inter",sans-serif;font-weight:700;font-size:20px}.sec p{margin:0 0 12px;color:#e3e6ef;max-width:75ch}
+.side{position:sticky;top:86px;align-self:start;display:flex;flex-direction:column;gap:14px}
+.toc a{display:block;color:var(--mute);text-decoration:none;padding:5px 0;font-size:14px}.toc a:hover{color:var(--ink)}
+.cmdlinks{display:flex;flex-wrap:wrap;gap:6px}.cmdlinks button{font:13px var(--mono);background:var(--bg);border:0;border-radius:8px;padding:6px 9px;color:#ffe08a;cursor:pointer}
+.quiz{background:var(--panel);border-radius:16px;padding:clamp(16px,3vw,28px);margin-top:10px}
+.qq{margin:0 0 18px}.qq p{font-weight:600;margin:0 0 10px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opt{min-height:48px;text-align:left;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);cursor:pointer}.opt:hover:not(:disabled){border-color:var(--acc)}
+.opt.right{background:#11452f;border-color:var(--xp)}.opt.wrong{background:#4d1a1d;border-color:var(--err)}
+.why{font-size:14px;color:var(--mute);margin-top:8px}
+.bossbar{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px;padding:18px;border-radius:16px;background:linear-gradient(90deg,color-mix(in srgb,var(--ember) 22%,var(--panel)),var(--panel))}
+.bossbar .bt{flex:1;min-width:200px}.bossbar b{font:900 20px var(--disp)}
+.lnav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;flex-wrap:wrap}
+@media(max-width:1000px){.lesson{grid-template-columns:1fr}.side{position:static}}
+@media(max-width:560px){.opts{grid-template-columns:1fr}}
+</style>
+<section class="page band" data-page="academy" id="academy" hidden><div class="wrap">
+  <h2>Academy</h2>
+  <p class="lede">Each region is a level. Read it, run the snippets in your own terminal, pass the quiz (3 of 4) to clear it, then challenge the region's boss. Every region stays open — pick any spot on the map.</p>
+  <div class="lesson">
+    <article id="lessonBody"></article>
+    <aside class="side">
+      <div class="box toc"><h3>In this region</h3><div id="lessonToc"></div></div>
+      <div class="box"><h3>Commands to explore</h3><div class="cmdlinks" id="lessonCmds"></div></div>
+    </aside>
+  </div>
+</div></section>
+
+<!-- ============ CODEX ============ -->
+<style>
+.filters{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}.filters input,.filters select{width:100%}
+.scope{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px}.scope .count{margin-left:auto;color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid transparent;border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:8px;transition:transform .15s,border-color .15s;min-height:132px}
+.card:hover{transform:translateY(-2px);border-color:var(--acc)}
+.card .nm{font:600 15px var(--mono);color:#ffe08a;word-break:break-word;display:flex;justify-content:space-between;gap:8px}.card .sy{font-size:14px;color:#dde3ee;flex:1}
+.gem{flex:none;width:12px;height:12px;transform:rotate(45deg);border-radius:2px;margin-top:4px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.tag{padding:2px 8px;border-radius:6px;background:var(--bg);color:var(--mute)}.tag.safe{color:var(--xp)}.tag.chg{color:var(--gold)}.tag.dng{color:var(--err)}.tag.lv{color:var(--mana)}.tag.seen{color:var(--ember)}
+.more{display:flex;justify-content:center;margin-top:18px}
+@media(max-width:800px){.filters{grid-template-columns:1fr 1fr}.filters input{grid-column:1/-1}}
+</style>
+<section class="page band" data-page="codex" id="codex" hidden><div class="wrap">
+  <h2>The Codex</h2>
+  <p class="lede">Deep entries for every cmdlet that ships with PowerShell 7 plus the most-used Windows modules — real parameter tables, syntax, examples, gotchas and a builder. The full index adds every command from your machine's <code>Get-Command</code> dump (1,776 unique names across 95 modules). Studying a command earns XP and gold. Wildcards work: <code>*-Net*</code>. Press <kbd>/</kbd> to search.</p>
+  <div class="filters">
+    <input type="search" id="q" placeholder="Search names, aliases, parameters, descriptions…" autocomplete="off" aria-label="Search commands">
+    <select id="fMod" aria-label="Module"><option value="">All modules</option></select>
+    <select id="fVerb" aria-label="Verb"><option value="">All verbs</option></select>
+    <select id="fLvl" aria-label="Level"><option value="">All levels</option><option value="1">Beginner</option><option value="2">Intermediate</option><option value="3">Advanced</option><option value="4">Expert</option></select>
+  </div>
+  <div class="scope" id="scope"><button class="chip on" data-s="deep">Deep entries</button><button class="chip" data-s="all">Full index</button><button class="chip" data-s="core">Ships with PS7</button><button class="chip" data-s="win">Windows modules</button><button class="chip" data-s="seen">Studied</button><span class="count" id="count"></span></div>
+  <div class="grid" id="grid"></div>
+  <div class="more"><button class="btn" id="moreBtn">Show more</button></div>
+</div></section>
+
+<!-- ============ DRAWER ============ -->
+<style>
+.shade{position:fixed;inset:0;background:rgba(2,6,14,.65);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}.shade.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;height:100%;width:min(760px,100%);background:var(--bg2);z-index:41;transform:translateX(105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.5);border-left:1px solid var(--line)}
+.drawer.on{transform:none;visibility:visible;transition:transform .25s ease}
+.dhead{padding:18px clamp(16px,3vw,28px) 0;display:flex;gap:12px;align-items:flex-start}
+.dhead h2{font:700 clamp(22px,3vw,30px) var(--mono);color:#ffe08a;margin:0;word-break:break-word;flex:1}
+.x{flex:none;width:44px;height:44px;border-radius:10px;border:0;background:var(--panel);cursor:pointer;font-size:20px}
+.dsyn{padding:6px clamp(16px,3vw,28px) 0;color:#e3e6ef}.dmeta{padding:10px clamp(16px,3vw,28px);display:flex;flex-wrap:wrap;gap:6px}
+.tabs{display:flex;gap:4px;padding:0 clamp(16px,3vw,28px);border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{flex:none;min-height:44px;padding:8px clamp(8px,2vw,14px);border:0;background:none;color:var(--mute);cursor:pointer;font-weight:700;border-bottom:3px solid transparent}.tabs button.on{color:var(--ink);border-bottom-color:var(--acc)}
+.dbody{flex:1;overflow:auto;padding:18px clamp(16px,3vw,28px) 40px}.dbody h4{font:700 15px "Inter",sans-serif;margin:18px 0 8px;color:var(--acc)}
+.ptable{width:100%;border-collapse:collapse;font-size:14px}.ptable th{text-align:left;color:var(--mute);font-weight:600;padding:8px 6px;border-bottom:1px solid var(--line)}.ptable td{padding:8px 6px;border-bottom:1px solid #1a2a44;vertical-align:top}
+.ptable td:first-child{font-family:var(--mono);color:#9fb0c8;white-space:nowrap}.ptable .ty{font-family:var(--mono);font-size:12px;color:#7ee0d0}
+.fl{display:inline-block;font-size:11px;padding:1px 6px;border-radius:5px;margin:2px 3px 0 0;background:var(--bg);color:var(--mute)}.fl.m{color:var(--ember)}.fl.v{color:var(--xp)}
+.ex{margin:0 0 16px}.ex p{margin:6px 0 0;font-size:14px;color:var(--mute)}.tips li{margin-bottom:6px}
+.rel{display:flex;flex-wrap:wrap;gap:6px}.rel button{font:13px var(--mono);background:var(--panel);border:0;border-radius:8px;padding:7px 10px;color:#ffe08a;cursor:pointer}
+.bp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;align-items:center;margin-bottom:6px}
+.bp label{font:13px var(--mono);color:#9fb0c8;display:flex;gap:8px;align-items:center;cursor:pointer;min-height:36px}
+.bp input[type=checkbox]{width:20px;height:20px;accent-color:var(--acc)}.bp input[type=text]{min-height:36px;padding:4px 10px;width:100%}
+.built{position:sticky;top:-18px;z-index:2;margin:-18px 0 14px;padding:18px 0 10px;background:var(--bg2)}
+.bopts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 16px}
+</style>
+<div class="shade" id="shade"></div>
+<aside class="drawer" id="drawer" aria-hidden="true" role="dialog" aria-label="Command details">
+  <div class="dhead"><h2 id="dName"></h2><button class="x" id="dClose" aria-label="Close">✕</button></div>
+  <div class="dsyn" id="dSyn"></div><div class="dmeta" id="dMeta"></div>
+  <div class="tabs" id="dTabs"><button data-t="ov" class="on">Overview</button><button data-t="pa">Parameters</button><button data-t="ex">Examples</button><button data-t="bu">Builder</button></div>
+  <div class="dbody" id="dBody"></div>
+</aside>
+
+<!-- ============ GRIMOIRE ============ -->
+<style>
+.gtop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;margin-bottom:18px}
+.rar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.rar div{background:var(--bg);border-radius:10px;padding:10px}.rar b{display:block;font:900 20px var(--disp)}.rar span{font-size:12px}
+.chests{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tc{--rc:var(--r0);position:relative;border:0;border-radius:14px;padding:3px;background:linear-gradient(160deg,var(--rc),color-mix(in srgb,var(--rc) 30%,#000));cursor:pointer;text-align:left;aspect-ratio:5/7;display:flex}
+.tc .in{flex:1;border-radius:11px;background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--rc) 35%,var(--panel)),var(--panel) 60%);padding:10px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.tc .rn{font-size:10px;font-weight:700;letter-spacing:.04em;color:var(--rc)}
+.tc .cn{font:600 13px var(--mono);color:#fff6dc;word-break:break-word;line-height:1.25}
+.tc .art{flex:1;display:grid;place-items:center;border-radius:8px;background:color-mix(in srgb,var(--rc) 12%,var(--bg))}
+.tc .st{display:flex;justify-content:space-between;font-size:11px;color:var(--mute)}
+.tc .ct2{position:absolute;top:-6px;right:-6px;background:var(--acc);color:#1c1204;font:800 11px "Inter";border-radius:99px;padding:2px 7px}
+.tc.r1{--rc:var(--r1)}.tc.r2{--rc:var(--r2)}.tc.r3{--rc:var(--r3)}.tc.r4{--rc:var(--r4)}
+.tc.r3::after,.tc.r4::after{content:"";position:absolute;inset:3px;border-radius:11px;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.25) 45%,transparent 60%);background-size:250% 100%;background-position:100% 0;transition:background-position .7s;pointer-events:none}
+.tc.r3:hover::after,.tc.r4:hover::after{background-position:-50% 0}
+.tc.lock{background:linear-gradient(160deg,color-mix(in srgb,var(--rc) 45%,#141c2c),#141c2c 70%);cursor:default;opacity:.8}.tc.lock .in{background:radial-gradient(120% 80% at 50% 0%,color-mix(in srgb,var(--rc) 16%,var(--bg2)),var(--bg2) 60%)}.tc.lock .cn{color:#6b7790}.tc.lock .rn{color:color-mix(in srgb,var(--rc) 70%,#6b7790)}
+@media(max-width:900px){.gtop{grid-template-columns:1fr}.rar{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:420px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<section class="page band" data-page="grimoire" id="grimoire" hidden><div class="wrap">
+  <h2>The Grimoire</h2>
+  <p class="lede">Every deep command is a collectible card. Earn treasure chests from quizzes, bosses, daily quests, trophies and studying — each chest holds three cards. Duplicates melt into gold. Legendary cards are the twelve commands every PowerShell hero leans on most.</p>
+  <div class="gtop">
+    <div class="box"><h3>Collection</h3><div class="bar" style="margin:10px 0 14px"><i id="colBar"></i></div><div class="rar" id="rar"></div></div>
+    <div class="box"><h3>Treasure</h3><div class="chests"><svg width="96" height="80" viewBox="0 0 96 80" aria-hidden="true"><rect x="6" y="34" width="84" height="40" rx="8" fill="#7a4a22"/><path d="M6 38a42 26 0 0 1 84 0z" fill="#a56a33"/><rect x="6" y="32" width="84" height="8" fill="#f5c451"/><rect x="40" y="30" width="16" height="22" rx="4" fill="#f5c451"/><circle cx="48" cy="44" r="3" fill="#5a3a12"/><rect x="18" y="38" width="6" height="36" fill="#f5c451" opacity=".8"/><rect x="72" y="38" width="6" height="36" fill="#f5c451" opacity=".8"/></svg><div><b style="font:900 28px var(--disp)" id="gChest">0</b> <span class="note">unopened</span><br><button class="btn pri" id="openChest" style="margin-top:8px">Open a chest</button></div></div><p class="note" id="nextChest" style="margin-top:12px"></p></div>
+  </div>
+  <div class="scope" id="gScope"><button class="chip on" data-g="all">All</button><button class="chip" data-g="own">Owned</button><button class="chip" data-g="miss">Missing</button><button class="chip" data-g="4">Legendary</button><button class="chip" data-g="3">Epic</button><button class="chip" data-g="2">Rare</button><button class="chip" data-g="1">Uncommon</button><button class="chip" data-g="0">Common</button><span class="count" id="gCount"></span></div>
+  <div class="tgrid" id="tgrid"></div>
+  <div class="more"><button class="btn" id="gMore">Show more</button></div>
+</div></section>
+
+<!-- ============ TROPHIES ============ -->
+<style>
+.agrid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.ach{display:flex;gap:12px;align-items:center;background:var(--panel);border-radius:14px;padding:12px}
+.ach svg{flex:none}.ach b{display:block;font-size:15px}.ach span{font-size:13px;color:var(--mute)}
+.ach.lock{opacity:.5}.ach.lock svg{filter:grayscale(1)}
+</style>
+<section class="page band" data-page="trophies" id="trophies" hidden><div class="wrap">
+  <h2>Hall of Trophies</h2>
+  <p class="lede" id="achLede">Unlock trophies by playing every part of the quest. Each one pays out gold, and some drop a chest.</p>
+  <div class="agrid2" id="agrid2"></div>
+</div></section>
+
+<!-- ============ SHOP & CHARACTER ============ -->
+<style>
+.shopw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.4fr);gap:18px}
+.classes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.cls{background:var(--bg);border:2px solid transparent;border-radius:12px;padding:10px 6px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;font-weight:700}
+.cls.on{border-color:var(--acc)}.cls small{font-weight:500;color:var(--mute)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}.field label{font-size:13px;color:var(--mute)}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.item{background:var(--panel);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:6px}
+.item b{font-size:15px}.item p{margin:0;font-size:13px;color:var(--mute);flex:1}
+.swatch{height:34px;border-radius:8px}
+.tog{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer}.tog input{width:22px;height:22px;accent-color:var(--acc)}
+@media(max-width:900px){.shopw{grid-template-columns:1fr}}
+</style>
+<section class="page band" data-page="shop" id="shop" hidden><div class="wrap">
+  <h2>Character and shop</h2>
+  <p class="lede">Name your hero, pick a class, equip titles you've earned, and spend gold on skins, titles and chests.</p>
+  <div class="shopw">
+    <div class="box">
+      <h3>Character sheet</h3>
+      <div class="field"><label for="heroName">Hero name</label><input type="text" id="heroName" maxlength="24" placeholder="Adventurer"></div>
+      <label class="note">Class</label><div class="classes" id="classes"></div>
+      <div class="field"><label for="titleSel">Title</label><select id="titleSel"></select></div>
+      <div class="field"><label for="skinSel">Skin</label><select id="skinSel"></select></div>
+      <label class="tog"><input type="checkbox" id="sndTog"> Sound effects</label>
+      <p class="note" id="heroLine"></p>
+    </div>
+    <div><div class="sgrid" id="sgrid"></div></div>
+  </div>
+</div></section>
+
+<!-- ============ ALCHEMY (PIPELINE LAB) ============ -->
+<style>
+.lab{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px}
+.stages{display:flex;flex-direction:column;gap:10px}
+.stage{background:var(--panel);border-radius:12px;padding:12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stage .sn{font:600 14px var(--mono);color:#ffe08a;min-width:120px}
+.stage select,.stage input{min-height:38px;padding:4px 8px;font-size:15px}.stage input{width:110px}
+.stage .rm{margin-left:auto;width:36px;height:36px;border-radius:8px;border:0;background:var(--bg);cursor:pointer}
+.adders{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+.res{background:#070e1b;border-radius:12px;overflow:auto;max-height:460px;border:1px solid #1b2c48}
+.res table{width:100%;border-collapse:collapse;font:13px var(--mono)}.res th{position:sticky;top:0;background:var(--panel2);text-align:left;padding:8px 10px;color:var(--acc)}.res td{padding:6px 10px;border-bottom:1px solid #142238;white-space:nowrap}
+@media(max-width:900px){.lab{grid-template-columns:1fr}}
+</style>
+<section class="page band" data-page="lab" id="lab" hidden><div class="wrap">
+  <h2>The Alchemy table</h2>
+  <p class="lede">Brew a pipeline stage by stage and watch the objects transform. The table writes the real PowerShell for you — copy it and run it on your machine. Three stages or more completes the daily alchemy quest.</p>
+  <div class="lab">
+    <div>
+      <div class="stage"><span class="sn">Source</span><select id="labSrc" aria-label="Source command"><option value="proc">Get-Process</option><option value="svc">Get-Service</option><option value="file">Get-ChildItem -File</option></select></div>
+      <div class="adders" id="adders"></div><div class="stages" id="stages"></div><div class="adders" id="presets"></div>
+    </div>
+    <div><div class="code" id="labCode"></div><div style="height:12px"></div><div class="res scroll" id="labRes"></div><p class="note">Sample objects for practice — your real output will differ.</p></div>
+  </div>
+</div></section>
+
+<!-- ============ ARENA ============ -->
+<style>
+.qwrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.arena{background:var(--panel);border-radius:18px;padding:clamp(18px,3vw,32px);min-height:340px}
+.arena .clue{font-size:clamp(18px,2.2vw,22px);font-weight:600;margin:6px 0 20px;min-height:3em}
+.timer{height:8px;background:var(--bg);border-radius:9px;overflow:hidden;margin-bottom:16px}.timer i{display:block;height:100%;background:var(--ember);width:100%}
+.qstats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.qstats div{background:var(--panel);border-radius:14px;padding:16px}.qstats b{display:block;font:900 30px var(--disp)}.qstats span{font-size:13px;color:var(--mute)}
+.arena .opt{font-family:var(--mono);color:#ffe08a}
+@media(max-width:900px){.qwrap{grid-template-columns:1fr}}
+</style>
+<section class="page band" data-page="arena" id="arena" hidden><div class="wrap">
+  <h2>The Arena</h2>
+  <p class="lede">Ten rounds, fifteen seconds each: read what a command does and name it. Correct answers pay XP and gold; a streak of three or more pays a bonus.</p>
+  <div class="qwrap">
+    <div class="arena" id="arenaBox"></div>
+    <div>
+      <div class="qstats"><div><b id="qsScore">0</b><span>score</span></div><div><b id="qsStreak">0</b><span>streak</span></div><div><b id="qsBest">0</b><span>best</span></div></div>
+      <div class="box" style="margin-top:14px"><h3>Difficulty</h3><div class="scope" id="qDiff" style="margin:0"><button class="chip on" data-d="1">Beginner</button><button class="chip" data-d="2">Intermediate</button><button class="chip" data-d="3">Advanced</button><button class="chip" data-d="4">Expert</button></div></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- ============ LORE PAGES: operators, variables, aliases ============ -->
+<style>
+.opgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:16px}
+.opg{background:var(--panel);border-radius:14px;padding:16px}.opg h3{font-size:17px;color:var(--acc)}
+.opg table{width:100%;border-collapse:collapse;font-size:14px}.opg td{padding:7px 6px;border-top:1px solid var(--line);vertical-align:top}
+.opg td:first-child{font:600 14px var(--mono);color:#ffe08a;white-space:nowrap}.opg td:last-child{font:13px var(--mono);color:#7ee0d0}
+.vt{width:100%;border-collapse:collapse;font-size:14px}.vt th{text-align:left;color:var(--mute);padding:8px 6px;border-bottom:1px solid var(--line);font-weight:600}.vt td{padding:8px 6px;border-bottom:1px solid #1a2a44;vertical-align:top}
+.vt td:first-child{font:600 13px var(--mono);color:#8be88b;white-space:nowrap}.vt.cp td:first-child{color:#9fb0c8}
+.agrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;margin-top:14px}
+.al{background:var(--panel);border:0;border-radius:10px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}.al b{font:600 15px var(--mono);color:var(--ember)}.al span{font:13px var(--mono);color:#ffe08a}
+.lh{margin:36px 0 12px}
+</style>
+<section class="page band" data-page="operators" id="operators" hidden><div class="wrap">
+  <h2>Operators and syntax</h2>
+  <p class="lede">Every operator family with a runnable example. Comparison operators are case-insensitive unless you prefix them with <code>c</code>.</p>
+  <div class="opgrid" id="opgrid"></div>
+</div></section>
+<section class="page band" data-page="variables" id="variables" hidden><div class="wrap">
+  <h2>Parameters and variables</h2>
+  <p class="lede">Common parameters work on every cmdlet and advanced function. Preference variables set their defaults for a whole session; automatic variables are filled in by PowerShell.</p>
+  <div class="opgrid">
+    <div class="opg"><h3>Common parameters</h3><div class="scroll"><table class="vt cp stack" id="cpT"><thead><tr><th>Parameter</th><th>Alias</th><th>What it does</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="opg"><h3>Preference variables</h3><div class="scroll"><table class="vt stack" id="pvT"><thead><tr><th>Variable</th><th>Default</th><th>Effect</th></tr></thead><tbody></tbody></table></div></div>
+    <div class="opg" style="grid-column:1/-1"><h3>Automatic variables</h3><div class="scroll"><table class="vt stack" id="avT"><thead><tr><th>Variable</th><th>Meaning</th></tr></thead><tbody></tbody></table></div></div>
+  </div>
+</div></section>
+<section class="page band" data-page="aliases" id="aliases" hidden><div class="wrap">
+  <h2>Aliases and shortcuts</h2>
+  <p class="lede">Shortcuts PowerShell 7 defines out of the box. "(Windows)" aliases aren't defined on Linux/macOS, where the native tool runs instead. Tap one to open its command.</p>
+  <input type="search" id="aq" placeholder="Filter aliases…" aria-label="Filter aliases" style="width:min(420px,100%)">
+  <div class="agrid" id="agrid"></div>
+  <h3 class="lh">PSReadLine keyboard shortcuts</h3>
+  <div class="opg"><div class="scroll"><table class="vt cp stack" id="kT"><thead><tr><th>Keys</th><th>Action</th></tr></thead><tbody></tbody></table></div></div>
+</div></section>
+
+<!-- ============ CHRONICLE ============ -->
+<style>
+.tv{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:16px 0;border-top:1px solid var(--line)}
+.tv b{font:900 30px var(--disp);color:var(--mana)}.tv .lts{font-size:12px;color:var(--mute)}.tv p{margin:4px 0 0;color:#e3e6ef}.tv.now b{color:var(--acc)}
+@media(max-width:600px){.tv{grid-template-columns:1fr;gap:4px}}
+</style>
+<section class="page band" data-page="chronicle" id="chronicle" hidden><div class="wrap">
+  <h2>The Chronicle</h2>
+  <p class="lede">PowerShell 7.6 is the current Long Term Support release (March 2026, built on .NET 10, supported until November 2028). Check yours with <code>$PSVersionTable.PSVersion</code>.</p>
+  <div id="tl"></div>
+</div></section>
+
+<!-- ============ OVERLAYS: BOSS, CHEST, LEVEL-UP ============ -->
+<style>
+.ov{position:fixed;inset:0;z-index:50;background:radial-gradient(80% 70% at 50% 40%,color-mix(in srgb,var(--bh,#ff7a3d) 25%,#060a14),#03060d 75%);display:none;overflow:auto;padding:max(3vw,16px)}
+.ov.on{display:block}
+.ovin{max-width:980px;margin:0 auto;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:center;min-height:100%}
+.bport{display:flex;flex-direction:column;align-items:center;gap:10px;position:relative}
+.bport svg{width:min(320px,70vw);height:auto;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6))}
+.bport .bn{font:900 clamp(22px,3vw,32px) var(--disp);text-align:center}
+.hp{width:100%;height:18px;border-radius:99px;background:#1a0a0a;overflow:hidden;box-shadow:inset 0 0 0 2px #3a1414}.hp i{display:block;height:100%;background:linear-gradient(90deg,#ff3b3b,#ff9a3d);transition:width .35s}
+.hearts{display:flex;gap:6px;justify-content:center}
+.taunt{background:var(--panel);border-radius:12px;padding:10px 14px;font-style:italic;color:var(--mute);font-size:14px}
+.shake{animation:shake .4s}@keyframes shake{20%{transform:translateX(-10px) rotate(-3deg)}40%{transform:translateX(10px) rotate(3deg)}60%{transform:translateX(-6px)}80%{transform:translateX(6px)}}
+.dmg{position:absolute;top:30%;left:50%;font:900 40px var(--disp);color:#ffd877;text-shadow:0 2px 0 #7a3a00;animation:rise 1s forwards;pointer-events:none}
+@keyframes rise{to{transform:translate(-50%,-80px);opacity:0}}
+.bq .clue{font-size:clamp(17px,2vw,21px);font-weight:600;margin:0 0 16px}
+.ovx{position:fixed;top:14px;right:14px;z-index:51}
+.loot{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:18px 0}
+.chestov .tgrid3{display:grid;grid-template-columns:repeat(3,minmax(0,180px));gap:16px;justify-content:center;margin:24px 0}
+.flip{perspective:900px;aspect-ratio:5/7}.flip .fi{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}.flip.open .fi{transform:rotateY(180deg)}
+.flip .fb,.flip .ff{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex}.flip .ff{transform:rotateY(180deg)}
+.flip .fb{border-radius:14px;background:repeating-linear-gradient(45deg,var(--panel2) 0 10px,var(--panel) 10px 20px);border:3px solid var(--acc);align-items:center;justify-content:center}
+.flip .tc{width:100%}
+.newb{position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);background:var(--xp);color:#04220f;font:800 12px "Inter";border-radius:99px;padding:3px 10px;z-index:3}
+.newb.dup{background:var(--gold);color:#2a1a02}
+.lvup{position:fixed;inset:0;z-index:58;display:grid;place-items:center;pointer-events:none}
+.lvup div{font:900 clamp(40px,8vw,96px) var(--disp);background:linear-gradient(180deg,#fff6d8,var(--gold) 60%,#b07a12);-webkit-background-clip:text;background-clip:text;color:transparent;text-align:center;line-height:1;animation:pop 1.8s ease forwards;filter:drop-shadow(0 6px 0 rgba(0,0,0,.4))}
+.lvup small{display:block;font-size:.3em;color:#fff6d8;-webkit-text-fill-color:#fff6d8}
+@keyframes pop{0%{transform:scale(.3);opacity:0}15%{transform:scale(1.1);opacity:1}25%{transform:scale(1)}80%{opacity:1}100%{opacity:0;transform:translateY(-30px)}}
+@media(max-width:800px){.ovin{grid-template-columns:1fr}.chestov .tgrid3{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}
+.toasts{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none;width:min(440px,calc(100% - 24px))}
+.toast{background:var(--panel2);color:var(--ink);padding:10px 16px;border-radius:12px;font-weight:700;box-shadow:0 10px 30px rgba(0,0,0,.5);animation:tin .3s ease;display:flex;align-items:center;gap:10px;border:1px solid var(--line);width:100%}
+.toast .tw{white-space:nowrap}.toast .why{font-weight:500;color:var(--mute)}
+.toast.ach{background:linear-gradient(90deg,#3a2a08,#5a4210);border-color:var(--gold)}
+@keyframes tin{from{transform:translateY(20px);opacity:0}}
+@media(max-width:900px){.toasts{bottom:92px}}
+@media(min-width:800px){.toasts{left:auto;right:20px;transform:none;align-items:flex-end;width:380px}}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:59}
+.foot{background:#04080f;padding:28px max(5vw,16px);color:var(--mute);font-size:14px}.foot .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
+</style>
+<div class="ov" id="bossOv" role="dialog" aria-label="Boss battle"><button class="x ovx" id="bossX" aria-label="Flee battle">✕</button><div class="ovin" id="bossIn"></div></div>
+<div class="ov chestov" id="chestOv" role="dialog" aria-label="Treasure chest"><button class="x ovx" id="chestX" aria-label="Close">✕</button><div style="max-width:720px;margin:0 auto;text-align:center;padding-top:4vh" id="chestIn"></div></div>
+<div class="lvup" id="lvup"></div>
+<div class="toasts" id="toasts"></div>
+<canvas id="fx"></canvas>
+
+<footer class="foot"><div class="wrap">
+  <span>Command list from a <code>Get-Command</code> dump of PowerShell 7.7 preview on Windows. Parameter tables are curated summaries — run <code>Get-Help &lt;name&gt; -Full</code> for every detail on your version.</span>
+  <span>Progress is saved in this browser only. <button class="btn sm" id="resetXp">Reset progress</button></span>
+</div></footer>
+
+<script src="data-core.js"></script>
+<script src="data-mgmt.js"></script>
+<script src="data-util1.js"></script>
+<script src="data-util2.js"></script>
+<script src="data-more.js"></script>
+<script src="data-win.js"></script>
+<script src="data-index.js"></script>
+<script src="data-ref.js"></script>
+<script src="data-lessons.js"></script>
+<script src="data-rpg.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
